@@ -1,0 +1,85 @@
+<div class="p-6 max-w-lg mx-auto bg-white shadow-lg rounded-lg mt-6">
+  <h2 class="text-2x1 font-semibold text-gray-700 mg-4">Novo Lugar</h2>
+  <hr>
+  <br>
+  <form id="lugarForm" [formGroup]="camposForm!" (ngSubmit)="salvar()">
+
+    <div class="mb-4">
+        <label for="nome" class="block text-gray-600 font-medium-mb-2">Nome do Lugar</label>
+        <input
+          type="text"
+          id="nome"
+          placeholder="Ex: Praia do Sol,Restaurante Estrela"
+          formControlName="nome"
+          class="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+          <span class="text-red-500 text-sm" *ngIf="isCampoInvalido('nome')">
+            Campo obrigatório. Por favor, preencha o nome da categoria.
+          </span>
+    </div>
+
+    <div class="mb-4">
+      <label for="categoria" class="block text-gray-600 font-medium-mb-2">Categoria</label>
+      <select name="categoria" id="categoria" formControlName="categoria" class="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-600">
+        <option value="">Selecione uma categoria</option>
+        <option *ngFor="let categoria of categorias" [value]="categoria.id">
+          {{ categoria.nome }}
+        </option>
+      </select>
+      <span class="text-red-500 text-sm" *ngIf="isCampoInvalido('categoria')">
+            Campo obrigatório. Por favor, selecione uma categoria.
+          </span>
+    </div>
+
+
+    <div class="mb-4">
+        <label for="localizacao" class="block text-gray-600 font-medium-mb-2">Localização</label>
+        <input
+          type="text"
+          id="localizacao"
+          placeholder="Ex: Rua das Flores, 123"
+          formControlName="localizacao"
+          class="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+          <span class="text-red-500 text-sm" *ngIf="isCampoInvalido('localizacao')">
+            Campo obrigatório. Por favor, preencha a localização.
+          </span>
+    </div>
+
+    <div class="mb-4">
+        <label for="urlFoto" class="block text-gray-600 font-medium-mb-2">URL da Foto</label>
+        <input
+          type="text"
+          id="urlFoto"
+          placeholder="Ex: https://example.com/foto.jpg"
+          formControlName="urlFoto"
+          class="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+          <span class="text-red-500 text-sm" *ngIf="isCampoInvalido('urlFoto')">
+            Campo obrigatório. Por favor, preencha a URL da foto.
+          </span>
+    </div>
+
+     <div class="mb-4">
+      <label for="avaliacao" class="block text-gray-600 font-medium-mb-2">Avaliação</label>
+      <select name="avaliacao" id="avaliacao" formControlName="avaliacao" class="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-600">
+        <option value="">Selecione uma avaliação</option>
+        <option value="1">1 Ruim</option>
+        <option value="2">2 Regular</option>
+        <option value="3">3 Bom</option>
+        <option value="4">4 Muito Bom</option>
+        <option value="5">5 Excelente</option>
+      </select>
+      <span class="text-red-500 text-sm" *ngIf="isCampoInvalido('avaliacao')">
+            Campo obrigatório. Por favor, selecione uma avaliação.
+          </span>
+    </div>
+
+    <button type="submit" class="w-full bg-blue-600 text-white font-semibold p-3 rounded shadow hover:bg-blue-700">
+        Cadastrar Lugar
+    </button>
+
+  </form>
+
+
+</div>
